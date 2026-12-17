@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sobek II · Forex Price Analysis</title>
+  <meta name="description" content="Backtest time-of-day forex trades on historical candle data.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#183913">
+  <link rel="icon" type="image/png" href="/img/favicon.png">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/sobek.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to results</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="brand" href="/" aria-label="Sobek II, start again">
+        <img class="brand__medallion" src="/img/medallion.webp" alt="" width="76" height="76">
+        <img class="brand__wordmark" src="/img/wordmark.webp" alt="Sobek II, Forex Price Analysis" width="820" height="330">
+      </a>
+      <div class="masthead__meta">
+        <p class="engine" id="engine-status" role="status"><span class="engine__dot" aria-hidden="true"></span><span class="engine__text">Connecting to the engine…</span></p>
+        <button type="button" class="btn btn--quiet tour-launch" id="tour-open" aria-haspopup="dialog" aria-expanded="false" title="A guided tour of the page">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="m13.2 6.8-1.9 4.5-4.5 1.9 1.9-4.5z"/></svg>
+          <span class="masthead__label">Tour</span>
+          <span class="tour-launch__beacon" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn btn--quiet" id="guide-open" aria-haspopup="dialog">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="M7.6 7.7a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.7v.4"/><circle cx="10" cy="14.6" r=".4"/></svg>
+          <span class="masthead__label">Guide</span>
+        </button>
+      </div>
+    </div>
+    <div class="masthead__band" aria-hidden="true"></div>
+  </header>
+
+  <main class="layout">
+    <!-- Settings: every command-line setting, grouped like the articles of a certificate -->
+    <form class="ledger" id="settings" novalidate aria-labelledby="settings-title">
+      <div class="ledger__head">
+        <div>
+          <p class="eyebrow">Terms of the backtest</p>
+          <h1 class="ledger__title" id="settings-title">Backtest settings</h1>
+        </div>
+        <div class="ledger__tools" role="group" aria-label="Settings file">
+          <button type="button" class="link-btn" id="settings-import" title="Load a configuration.properties file">Import</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="link-btn" id="settings-export" title="Save these settings as a .properties file">Export</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="link-btn" id="settings-reset" title="Return to the settings the server started with">Reset</button>
+        </div>
+      </div>
+      <p class="ledger__source" id="settings-source"></p>
+
+      <fieldset class="article" id="article-data">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">I</span> Price data</legend>
+        <p class="article__hint">One candle per line: <code>date,time,open,high,low,close,volume</code></p>
+        <div class="library" id="library">
+          <div class="library__head">
+            <h2 class="library__title">Library <span class="library__folder" id="library-folder"></span></h2>
+            <button type="button" class="link-btn" id="library-all">Select all</button>
+          </div>
+          <ul class="library__list" id="library-list" aria-label="Price files on the server"></ul>
+        </div>
+        <label class="dropzone" id="dropzone">
+          <input class="visually-hidden" type="file" id="upload-input" accept=".csv,text/csv" multiple>
+          <svg class="dropzone__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 14.5v3.25c0 .97.78 1.75 1.75 1.75h11.5c.97 0 1.75-.78 1.75-1.75V14.5"/></svg>
+          <span class="dropzone__text"><strong>Add your own CSV files</strong><span>Drop them here or <span class="dropzone__browse">browse</span></span></span>
+        </label>
+        <ul class="uploads" id="uploads" aria-label="Uploaded price files"></ul>
+      </fieldset>
+
+      <fieldset class="article" id="article-period">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">II</span> Period</legend>
+        <div class="grid-2">
+          <div class="field" data-key="filterDate_start">
+            <label for="f-date-start">From <span class="key">filterDate_start</span></label>
+            <input class="input" type="date" id="f-date-start" aria-describedby="err-filterDate_start">
+            <p class="field__error" id="err-filterDate_start" hidden></p>
+          </div>
+          <div class="field" data-key="filterDate_stop">
+            <label for="f-date-stop">To <span class="key">filterDate_stop</span></label>
+            <input class="input" type="date" id="f-date-stop" aria-describedby="err-filterDate_stop">
+            <p class="field__error" id="err-filterDate_stop" hidden></p>
+          </div>
+        </div>
+        <div class="article__row">
+          <p class="article__note" id="period-note">Both dates are included. Leave a date empty for no limit.</p>
+          <span class="article__actions">
+            <button type="button" class="link-btn" id="period-fit">Use the data's range</button>
+            <button type="button" class="link-btn" id="period-clear">All dates</button>
+          </span>
+        </div>
+      </fieldset>
+
+      <fieldset class="article" id="article-session">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">III</span> Session</legend>
+        <div class="grid-2">
+          <div class="field" data-key="filterTime_start">
+            <label for="f-time-start">Opens <span class="key">filterTime_start</span></label>
+            <input class="input input--time" type="text" id="f-time-start" inputmode="numeric" autocomplete="off" placeholder="00:00" maxlength="5" aria-describedby="err-filterTime_start">
+            <p class="field__error" id="err-filterTime_start" hidden></p>
+          </div>
+          <div class="field" data-key="filterTime_stop">
+            <label for="f-time-stop">Closes <span class="key">filterTime_stop</span></label>
+            <input class="input input--time" type="text" id="f-time-stop" inputmode="numeric" autocomplete="off" placeholder="23:59" maxlength="5" aria-describedby="err-filterTime_stop">
+            <p class="field__error" id="err-filterTime_stop" hidden></p>
+          </div>
+        </div>
+        <p class="article__note">Candles from the opening to the closing time are kept, both included (24-hour HH:mm).</p>
+      </fieldset>
+
+      <fieldset class="article" id="article-days" data-key="filterDays_specific">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">IV</span> Trading days <span class="key">filterDays_specific</span></legend>
+        <div class="days" id="days" role="group" aria-label="Days of the week" aria-describedby="err-filterDays_specific days-note">
+          <label class="day"><input type="checkbox" name="day" value="monday"><span>Mon</span></label>
+          <label class="day"><input type="checkbox" name="day" value="tuesday"><span>Tue</span></label>
+          <label class="day"><input type="checkbox" name="day" value="wednesday"><span>Wed</span></label>
+          <label class="day"><input type="checkbox" name="day" value="thursday"><span>Thu</span></label>
+          <label class="day"><input type="checkbox" name="day" value="friday"><span>Fri</span></label>
+          <label class="day"><input type="checkbox" name="day" value="saturday"><span>Sat</span></label>
+          <label class="day"><input type="checkbox" name="day" value="sunday"><span>Sun</span></label>
+        </div>
+        <div class="article__row">
+          <p class="article__note" id="days-note">Every day is included.</p>
+          <span class="article__actions">
+            <button type="button" class="link-btn" id="days-weekdays">Weekdays</button>
+            <button type="button" class="link-btn" id="days-all">Every day</button>
+          </span>
+        </div>
+        <p class="field__error" id="err-filterDays_specific" hidden></p>
+      </fieldset>
+
+      <fieldset class="article" id="article-volume">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">V</span> Volume</legend>
+        <div class="grid-2">
+          <div class="field" data-key="filterVolume_min">
+            <label for="f-vol-min">Minimum <span class="key">filterVolume_min</span></label>
+            <input class="input" type="number" id="f-vol-min" min="0" step="1" inputmode="numeric" placeholder="0" aria-describedby="err-filterVolume_min">
+            <p class="field__error" id="err-filterVolume_min" hidden></p>
+          </div>
+          <div class="field" data-key="filterVolume_max">
+            <label for="f-vol-max">Maximum <span class="key">filterVolume_max</span></label>
+            <input class="input" type="number" id="f-vol-max" min="0" step="1" inputmode="numeric" placeholder="No limit" aria-describedby="err-filterVolume_max">
+            <p class="field__error" id="err-filterVolume_max" hidden></p>
+          </div>
+        </div>
+        <p class="article__note">Candle tick volume. A maximum of 0 or empty means no upper limit.</p>
+      </fieldset>
+
+      <fieldset class="article">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">VI</span> Trades</legend>
+        <div class="segmented" role="radiogroup" aria-label="How trades are placed">
+          <label class="segmented__option"><input type="radio" name="mode" value="windows"><span>Times I choose</span></label>
+          <label class="segmented__option"><input type="radio" name="mode" value="interval"><span>Back-to-back windows</span></label>
+        </div>
+
+        <div class="mode-panel" id="mode-windows">
+          <div class="field" data-key="tradeWindows">
+            <p class="windows__label" id="windows-label">Trade windows <span class="key">tradeWindows</span></p>
+            <ol class="windows" id="windows" aria-labelledby="windows-label" aria-describedby="err-tradeWindows windows-note"></ol>
+            <div class="windows__actions">
+              <button type="button" class="btn btn--quiet btn--small" id="window-add">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>
+                Add a window
+              </button>
+              <button type="button" class="link-btn" id="windows-clear">Remove all</button>
+            </div>
+            <p class="field__error" id="err-tradeWindows" hidden></p>
+            <p class="article__note" id="windows-note">Each window enters at the close of the candle at its first time and exits at the close of the candle at its second, on the same day. Windows may overlap. Drag across the timeline below to add one.</p>
+          </div>
+        </div>
+
+        <div class="mode-panel" id="mode-interval" hidden>
+          <div class="field" data-key="consecutiveTradesWithInterval">
+            <label for="f-interval">Window length <span class="key">consecutiveTradesWithInterval</span></label>
+            <div class="interval">
+              <input class="input input--time" type="text" id="f-interval" inputmode="numeric" autocomplete="off" placeholder="01:00" maxlength="5" aria-describedby="err-consecutiveTradesWithInterval interval-note">
+              <div class="chips" role="group" aria-label="Common window lengths">
+                <button type="button" class="chip" data-interval="00:15">15m</button>
+                <button type="button" class="chip" data-interval="00:30">30m</button>
+                <button type="button" class="chip" data-interval="01:00">1h</button>
+                <button type="button" class="chip" data-interval="02:00">2h</button>
+                <button type="button" class="chip" data-interval="04:00">4h</button>
+              </div>
+            </div>
+            <p class="field__error" id="err-consecutiveTradesWithInterval" hidden></p>
+            <p class="article__note" id="interval-note">Windows start when the session opens and follow each other until the next one would pass the close. Use a multiple of your candle size.</p>
+            <button type="button" class="link-btn" id="interval-to-windows">Edit these windows one by one</button>
+          </div>
+        </div>
+
+        <figure class="preview" id="preview" aria-labelledby="preview-caption">
+          <div class="preview__chart" id="preview-chart"></div>
+          <figcaption class="preview__caption" id="preview-caption">Checking the schedule…</figcaption>
+        </figure>
+      </fieldset>
+
+      <fieldset class="article">
+        <legend class="article__legend"><span class="numeral" aria-hidden="true">VII</span> Report</legend>
+        <div class="grid-2 grid-2--report">
+          <div class="field" data-key="closePriceDecimalPlaces">
+            <label for="f-decimals">Price decimals <span class="key">closePriceDecimalPlaces</span></label>
+            <input class="input" type="number" id="f-decimals" min="0" max="10" step="1" inputmode="numeric" placeholder="5" aria-describedby="err-closePriceDecimalPlaces">
+            <p class="field__error" id="err-closePriceDecimalPlaces" hidden></p>
+          </div>
+          <label class="check">
+            <input type="checkbox" id="f-verbose">
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__text">List every trade in the text report <span class="key">--verbose</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="notices" id="settings-notices" aria-live="polite"></div>
+
+      <div class="ledger__actions">
+        <button type="submit" class="btn btn--primary" id="run">
+          <span class="btn__label">Run backtest</span>
+          <span class="btn__seal" aria-hidden="true"></span>
+        </button>
+        <p class="run-hint" id="run-hint" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- Results -->
+    <section class="results" id="results" tabindex="-1" aria-labelledby="results-title" aria-busy="false">
+      <h2 class="visually-hidden" id="results-title">Results</h2>
+      <div class="results__body" id="results-body"></div>
+      <div class="results__busy" id="results-busy" hidden>
+        <img class="results__busy-rosette" src="/img/guilloche-rosette.svg" alt="">
+        <p class="results__busy-text">Running the backtest…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="colophon__band" aria-hidden="true"></div>
+    <div class="colophon__inner">
+      <p><strong>Sobek II</strong> measures direction only: how often the price moved your way. Spread, commission, slippage and position size are not modelled.</p>
+      <p class="colophon__meta" id="colophon-meta"></p>
+    </div>
+  </footer>
+
+  <dialog class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="guide__head">
+      <div>
+        <p class="eyebrow">How Sobek II works</p>
+        <h2 id="guide-title">The guide</h2>
+      </div>
+      <button type="button" class="icon-btn" id="guide-close" aria-label="Close the guide">
+        <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      </button>
+    </div>
+    <div class="guide__body">
+      <div class="guide__tour">
+        <p><b>New here?</b> The guided tour walks you through every part of the page in about two minutes.</p>
+        <button type="button" class="btn btn--outline" id="guide-tour">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25"/><path d="m13.2 6.8-1.9 4.5-4.5 1.9 1.9-4.5z"/></svg>
+          Take the tour
+        </button>
+      </div>
+      <section>
+        <h3><span class="numeral" aria-hidden="true">I</span> What a backtest does</h3>
+        <p>For every trading day in your price files, Sobek II simulates a <b>BUY</b> and a <b>SELL</b> for each trade window. It enters at the close of the candle at the window's start and exits at the close of the candle at its end, always on the same day.</p>
+        <ul class="guide__rules">
+          <li><span class="swatch swatch--buy" aria-hidden="true"></span><b>BUY wins</b> when the exit price is higher than the entry price.</li>
+          <li><span class="swatch swatch--sell" aria-hidden="true"></span><b>SELL wins</b> when the exit price is lower.</li>
+          <li><span class="swatch swatch--flat" aria-hidden="true"></span><b>Flat</b> when the price did not move. It counts as a win for neither side.</li>
+        </ul>
+        <p>A win rate is wins divided by all trades. If a candle at the start or end of a window is missing, that window is skipped and listed, never paired with another day.</p>
+      </section>
+      <section>
+        <h3><span class="numeral" aria-hidden="true">II</span> Price files</h3>
+        <p>CSV files in the MetaTrader export format, one candle per line and no header row:</p>
+        <pre class="guide__code">2017.09.25,08:00,1.19329,1.19347,1.19323,1.19327,512</pre>
+        <p>Any line ending works. A malformed line or a repeated timestamp stops that file with a message naming the line; the other files still run. Files in the <b>library</b> live on the server. <b>Uploaded</b> files stay in your browser until you run a backtest.</p>
+      </section>
+      <section>
+        <h3><span class="numeral" aria-hidden="true">III</span> Settings</h3>
+        <p>Each setting shows its name from <code>configuration.properties</code>. <b>Export</b> saves your settings in that format for the command line; <b>Import</b> loads such a file. Settings are checked as you type, and every problem is listed at once.</p>
+        <dl class="guide__terms">
+          <dt>Times I choose</dt><dd>Any number of windows a day, each with its own entry and exit time. Type them in, or drag across the timeline to draw one.</dd>
+          <dt>Back-to-back windows</dt><dd>Windows of one length follow each other from the session's opening time for as long as a whole window fits before it closes. <i>Edit these windows one by one</i> turns them into a list you can change.</dd>
+          <dt>Session</dt><dd>Only candles between these times are kept. Overnight sessions are not supported.</dd>
+        </dl>
+      </section>
+      <section>
+        <h3><span class="numeral" aria-hidden="true">IV</span> Shortcuts</h3>
+        <p><kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs the backtest. <kbd>←</kbd> and <kbd>→</kbd> move between result tabs.</p>
+        <p>On the price chart: drag to pan, <kbd>Ctrl</kbd> + scroll or pinch to zoom, drag the price scale to stretch it, and double-click to fit everything. With the chart focused, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>←</kbd> and <kbd>→</kbd> pan, <kbd>[</kbd> and <kbd>]</kbd> step through the trades, and <kbd>0</kbd> fits the view.</p>
+      </section>
+    </div>
+  </dialog>
+
+  <input type="file" id="import-input" accept=".properties,.txt,text/plain" hidden>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

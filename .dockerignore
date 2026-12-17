@@ -1,0 +1,8 @@
+# Send only what the image is built from.
+*
+!mvnw
+!pom.xml
+!.mvn/
+!src/
+!INPUTS/
+!configuration.properties

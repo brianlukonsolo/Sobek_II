@@ -1,3 +1,8 @@
+# Build output and logs
+target/
+out/
+*.log
+
 # Windows image file caches
 Thumbs.db
 ehthumbs.db

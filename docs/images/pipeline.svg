@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="t d">
+  <title id="t">How Sobek II works</title>
+  <desc id="d">Price files are read by CsvPriceReader, filtered by BarFilters, turned into trades by TradePlanner and printed by ReportPrinter as the report. The configuration file is validated by BacktestConfig, which supplies settings to BarFilters and TradePlanner.</desc>
+  <defs>
+    <style>
+      .caps  { font: 700 19px Georgia, 'Times New Roman', serif; letter-spacing: 5px; fill: #183913; }
+      .title { font: 700 15px Georgia, 'Times New Roman', serif; fill: #183913; }
+      .sub   { font: italic 11.5px Georgia, 'Times New Roman', serif; fill: #3F5A35; }
+      .note  { font: italic 12px Georgia, 'Times New Roman', serif; fill: #3F5A35; }
+      .box   { fill: #FEF3DA; stroke: #274E25; stroke-width: 1.6; }
+      .inner { fill: none; stroke: #B68D3D; stroke-width: 0.8; }
+      .doc   { fill: #FEF3DA; stroke: #B68D3D; stroke-width: 1.8; }
+      .fold  { fill: #F1DCAE; stroke: #B68D3D; stroke-width: 1.2; }
+      .seal  { fill: #FEF3DA; stroke: #820F09; stroke-width: 2; }
+      .seal-inner { fill: none; stroke: #820F09; stroke-width: 0.8; }
+      .flow  { fill: none; stroke: #183913; stroke-width: 1.8; marker-end: url(#arrow); }
+      .bus   { fill: none; stroke: #183913; stroke-width: 1.8; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#183913"/>
+    </marker>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#274E25" stroke-width="0.6" opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <!-- Banknote frame -->
+  <rect x="4" y="4" width="952" height="412" rx="16" fill="#FAE9C4" stroke="#274E25" stroke-width="2.5"/>
+  <rect x="4" y="4" width="952" height="412" rx="16" fill="url(#hatch)"/>
+  <rect x="12" y="12" width="936" height="396" rx="11" fill="none" stroke="#B68D3D" stroke-width="1"/>
+
+  <!-- Title with the candlestick ornament from the logo -->
+  <text class="caps" x="480" y="50" text-anchor="middle">HOW SOBEK <tspan fill="#820F09">II</tspan> WORKS</text>
+  <g stroke-width="1.2">
+    <path d="M300 74 H438" stroke="#274E25"/><circle cx="300" cy="74" r="2" fill="#274E25"/>
+    <path d="M522 74 H660" stroke="#274E25"/><circle cx="660" cy="74" r="2" fill="#274E25"/>
+    <line x1="456" y1="64" x2="456" y2="88" stroke="#820F09"/><rect x="452.5" y="70" width="7" height="12" fill="#820F09"/>
+    <line x1="468" y1="62" x2="468" y2="86" stroke="#327634"/><rect x="464.5" y="67" width="7" height="12" fill="#327634"/>
+    <line x1="480" y1="58" x2="480" y2="82" stroke="#327634"/><rect x="476.5" y="62" width="7" height="13" fill="#327634"/>
+    <line x1="492" y1="62" x2="492" y2="90" stroke="#820F09"/><rect x="488.5" y="68" width="7" height="14" fill="#820F09"/>
+    <line x1="504" y1="60" x2="504" y2="84" stroke="#327634"/><rect x="500.5" y="64" width="7" height="12" fill="#327634"/>
+  </g>
+
+  <!-- Row 1: the pipeline -->
+  <g transform="translate(36,134)">
+    <path class="doc" d="M0,0 H128 L144,16 V72 H0 Z"/><path class="fold" d="M128,0 V16 H144 Z"/>
+    <text class="title" x="72" y="32" text-anchor="middle">Price files</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">INPUTS/*.csv</text>
+  </g>
+  <g transform="translate(222,134)">
+    <rect class="box" width="144" height="72" rx="7"/><rect class="inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle">CsvPriceReader</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">reads the candles</text>
+  </g>
+  <g transform="translate(408,134)">
+    <rect class="box" width="144" height="72" rx="7"/><rect class="inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle">BarFilters</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">date, time, day, volume</text>
+  </g>
+  <g transform="translate(594,134)">
+    <rect class="box" width="144" height="72" rx="7"/><rect class="inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle">TradePlanner</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">pairs by date + time</text>
+  </g>
+  <g transform="translate(780,134)">
+    <rect class="box" width="144" height="72" rx="7"/><rect class="inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle">ReportPrinter</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">formats the tables</text>
+  </g>
+
+  <!-- Row 2: configuration and the report -->
+  <g transform="translate(36,284)">
+    <path class="doc" d="M0,0 H128 L144,16 V72 H0 Z"/><path class="fold" d="M128,0 V16 H144 Z"/>
+    <text class="title" x="72" y="32" text-anchor="middle">Config file</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">configuration.properties</text>
+  </g>
+  <g transform="translate(222,284)">
+    <rect class="box" width="144" height="72" rx="7"/><rect class="inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle">BacktestConfig</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">validates every setting</text>
+  </g>
+  <g transform="translate(780,284)">
+    <rect class="seal" width="144" height="72" rx="7"/><rect class="seal-inner" x="4" y="4" width="136" height="64" rx="4"/>
+    <text class="title" x="72" y="32" text-anchor="middle" style="fill:#820F09">Report</text>
+    <text class="sub" x="72" y="52" text-anchor="middle">win rates per day</text>
+  </g>
+
+  <!-- Flow -->
+  <path class="flow" d="M182,170 H220"/>
+  <path class="flow" d="M368,170 H406"/>
+  <path class="flow" d="M554,170 H592"/>
+  <path class="flow" d="M740,170 H778"/>
+  <path class="flow" d="M182,320 H220"/>
+  <path class="flow" d="M852,208 V282"/>
+
+  <!-- Settings bus from BacktestConfig to the steps that use it -->
+  <path class="bus" d="M368,320 H480"/>
+  <path class="flow" d="M480,320 V208"/>
+  <path class="flow" d="M480,320 H666 V208"/>
+  <circle cx="480" cy="320" r="3.2" fill="#183913"/>
+  <text class="note" x="424" y="312" text-anchor="middle">settings</text>
+
+  <!-- Legend -->
+  <g transform="translate(318,382)">
+    <path class="doc" d="M0,0 H11 L15,4 V12 H0 Z" style="stroke-width:1.4"/>
+    <text class="note" x="22" y="11">input</text>
+    <rect class="box" x="84" y="0" width="15" height="12" rx="2" style="stroke-width:1.4"/>
+    <text class="note" x="106" y="11">processing step</text>
+    <rect class="seal" x="228" y="0" width="15" height="12" rx="2" style="stroke-width:1.6"/>
+    <text class="note" x="250" y="11">output</text>
+  </g>
+</svg>
