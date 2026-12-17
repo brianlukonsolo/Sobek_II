@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">Interval mode</title>
+  <desc id="d">With consecutiveTradesWithInterval set to 01:00 and a time filter of 08:00 to 23:59, Sobek II trades 15 back-to-back one-hour windows per day, from 08:00-09:00 to 22:00-23:00. The last 59 minutes are too short for another whole window.</desc>
+  <defs>
+    <style>
+      .caps  { font: 700 19px Georgia, 'Times New Roman', serif; letter-spacing: 5px; fill: #183913; }
+      .lead  { font: italic 13px Georgia, 'Times New Roman', serif; fill: #3F5A35; }
+      .num   { font: 700 13px Georgia, 'Times New Roman', serif; fill: #FEF3DA; }
+      .hour  { font: 11px Georgia, 'Times New Roman', serif; fill: #183913; }
+      .key   { font: 12px Georgia, 'Times New Roman', serif; fill: #183913; }
+      .warn  { font: italic 11.5px Georgia, 'Times New Roman', serif; fill: #820F09; }
+      .note  { font: italic 12px Georgia, 'Times New Roman', serif; fill: #3F5A35; }
+    </style>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#274E25" stroke-width="0.6" opacity="0.07"/>
+    </pattern>
+    <pattern id="redhatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#820F09" stroke-width="1.2" opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <!-- Banknote frame -->
+  <rect x="4" y="4" width="952" height="292" rx="16" fill="#FAE9C4" stroke="#274E25" stroke-width="2.5"/>
+  <rect x="4" y="4" width="952" height="292" rx="16" fill="url(#hatch)"/>
+  <rect x="12" y="12" width="936" height="276" rx="11" fill="none" stroke="#B68D3D" stroke-width="1"/>
+
+  <!-- Title with the candlestick ornament from the logo -->
+  <text class="caps" x="480" y="46" text-anchor="middle">INTERVAL MODE</text>
+  <g stroke-width="1.2">
+    <path d="M300 68 H438" stroke="#274E25"/><circle cx="300" cy="68" r="2" fill="#274E25"/>
+    <path d="M522 68 H660" stroke="#274E25"/><circle cx="660" cy="68" r="2" fill="#274E25"/>
+    <line x1="456" y1="58" x2="456" y2="82" stroke="#820F09"/><rect x="452.5" y="64" width="7" height="12" fill="#820F09"/>
+    <line x1="468" y1="56" x2="468" y2="80" stroke="#327634"/><rect x="464.5" y="61" width="7" height="12" fill="#327634"/>
+    <line x1="480" y1="52" x2="480" y2="76" stroke="#327634"/><rect x="476.5" y="56" width="7" height="13" fill="#327634"/>
+    <line x1="492" y1="56" x2="492" y2="84" stroke="#820F09"/><rect x="488.5" y="62" width="7" height="14" fill="#820F09"/>
+    <line x1="504" y1="54" x2="504" y2="78" stroke="#327634"/><rect x="500.5" y="58" width="7" height="12" fill="#327634"/>
+  </g>
+  <text class="lead" x="480" y="104" text-anchor="middle">consecutiveTradesWithInterval = <tspan font-weight="700" font-style="normal" fill="#183913">01:00</tspan>  →  <tspan font-weight="700" font-style="normal" fill="#183913">15</tspan> back-to-back trades per day</text>
+
+  <rect x="71.0" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="73.0" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="95.2" y="144" text-anchor="middle">1</text>
+  <rect x="121.4" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="123.4" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="145.6" y="144" text-anchor="middle">2</text>
+  <rect x="171.8" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="173.8" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="196.0" y="144" text-anchor="middle">3</text>
+  <rect x="222.2" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="224.2" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="246.4" y="144" text-anchor="middle">4</text>
+  <rect x="272.6" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="274.6" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="296.8" y="144" text-anchor="middle">5</text>
+  <rect x="323.0" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="325.0" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="347.2" y="144" text-anchor="middle">6</text>
+  <rect x="373.4" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="375.4" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="397.6" y="144" text-anchor="middle">7</text>
+  <rect x="423.8" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="425.8" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="448.0" y="144" text-anchor="middle">8</text>
+  <rect x="474.2" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="476.2" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="498.4" y="144" text-anchor="middle">9</text>
+  <rect x="524.6" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="526.6" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="548.8" y="144" text-anchor="middle">10</text>
+  <rect x="575.0" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="577.0" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="599.2" y="144" text-anchor="middle">11</text>
+  <rect x="625.4" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="627.4" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="649.6" y="144" text-anchor="middle">12</text>
+  <rect x="675.8" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="677.8" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="700.0" y="144" text-anchor="middle">13</text>
+  <rect x="726.2" y="120" width="48.4" height="38" rx="3" fill="#3E6B38"/>
+  <rect x="728.2" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="750.4" y="144" text-anchor="middle">14</text>
+  <rect x="776.6" y="120" width="48.4" height="38" rx="3" fill="#274E25"/>
+  <rect x="778.6" y="122" width="44.4" height="34" rx="2" fill="none" stroke="#B68D3D" stroke-width="0.6" opacity="0.8"/>
+  <text class="num" x="800.8" y="144" text-anchor="middle">15</text>
+  <rect x="827.0" y="120" width="48.6" height="38" rx="3" fill="url(#redhatch)" stroke="#820F09" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="70.0" y1="172" x2="875.6" y2="172" stroke="#183913" stroke-width="1.6"/>
+  <line x1="70.0" y1="167" x2="70.0" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="70.0" y="192" text-anchor="middle">08:00</text>
+  <line x1="120.4" y1="167" x2="120.4" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="120.4" y="192" text-anchor="middle">09:00</text>
+  <line x1="170.8" y1="167" x2="170.8" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="170.8" y="192" text-anchor="middle">10:00</text>
+  <line x1="221.2" y1="167" x2="221.2" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="221.2" y="192" text-anchor="middle">11:00</text>
+  <line x1="271.6" y1="167" x2="271.6" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="271.6" y="192" text-anchor="middle">12:00</text>
+  <line x1="322.0" y1="167" x2="322.0" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="322.0" y="192" text-anchor="middle">13:00</text>
+  <line x1="372.4" y1="167" x2="372.4" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="372.4" y="192" text-anchor="middle">14:00</text>
+  <line x1="422.8" y1="167" x2="422.8" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="422.8" y="192" text-anchor="middle">15:00</text>
+  <line x1="473.2" y1="167" x2="473.2" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="473.2" y="192" text-anchor="middle">16:00</text>
+  <line x1="523.6" y1="167" x2="523.6" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="523.6" y="192" text-anchor="middle">17:00</text>
+  <line x1="574.0" y1="167" x2="574.0" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="574.0" y="192" text-anchor="middle">18:00</text>
+  <line x1="624.4" y1="167" x2="624.4" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="624.4" y="192" text-anchor="middle">19:00</text>
+  <line x1="674.8" y1="167" x2="674.8" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="674.8" y="192" text-anchor="middle">20:00</text>
+  <line x1="725.2" y1="167" x2="725.2" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="725.2" y="192" text-anchor="middle">21:00</text>
+  <line x1="775.6" y1="167" x2="775.6" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="775.6" y="192" text-anchor="middle">22:00</text>
+  <line x1="826.0" y1="167" x2="826.0" y2="177" stroke="#183913" stroke-width="1.2"/>
+  <text class="hour" x="826.0" y="192" text-anchor="middle">23:00</text>
+  <line x1="875.6" y1="165" x2="875.6" y2="179" stroke="#820F09" stroke-width="1.6"/>
+  <text class="hour" x="875.6" y="206" text-anchor="middle" style="fill:#820F09;font-weight:700">23:59</text>
+  <path d="M70.0,216 V222 H875.6 V216" fill="none" stroke="#B68D3D" stroke-width="1.6"/>
+  <text class="key" x="70.0" y="240"><tspan font-weight="700">filterTime_start</tspan> = 08:00</text>
+  <text class="key" x="875.6" y="240" text-anchor="end"><tspan font-weight="700">filterTime_stop</tspan> = 23:59</text>
+  <text class="warn" x="472.8" y="240" text-anchor="middle">23:00 → 23:59 is too short for another whole window</text>
+  <text class="note" x="480" y="270" text-anchor="middle">Each trade enters at the close of the candle at its start time and exits at the close of the candle at its end time, on the same day.</text>
+</svg>

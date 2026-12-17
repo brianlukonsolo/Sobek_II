@@ -1,0 +1,25 @@
+# Sobek II web app: docker compose up --build, then open http://localhost:8080
+# Port 8080 taken? SOBEK_PORT=8091 docker compose up  (PowerShell: $env:SOBEK_PORT=8091)
+name: sobek-ii
+
+services:
+  web:
+    build: .
+    image: sobek-ii
+    ports:
+      # Reachable from this computer only. Set SOBEK_PORT to use another port, and drop
+      # "127.0.0.1:" to share the app on your network.
+      - "127.0.0.1:${SOBEK_PORT:-8080}:8080"
+    volumes:
+      # Your price library and settings, read-only. Edit them here; restart to reload the settings.
+      - ./INPUTS:/app/INPUTS:ro
+      - ./configuration.properties:/app/configuration.properties:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    restart: unless-stopped
