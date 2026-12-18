@@ -1,3 +1,5 @@
+<p align="center">🌐 <strong><a href="https://brianlukonsolo.github.io/Sobek_II/">Explore the live project page →</a></strong></p>
+
 <p align="center">
   <img src="docs/images/sobek-ii-logo.webp" alt="Sobek II – Forex Price Analysis, built with Java" width="100%">
 </p>
@@ -573,3 +575,7 @@ The images live in [`docs/images/`](docs/images/). The diagrams are plain SVG fi
 ---
 
 <p align="center">Made with ☕ and 🐊 by Brian Lukonsolo</p>
+
+## GitHub Pages
+
+The [public project page](https://brianlukonsolo.github.io/Sobek_II/) introduces the Java project and includes a local JavaScript CSV/chart preview. It uses 48 original rows from `INPUTS/EURUSD.m5.csv`; it does not run the Java engine or place trades. Pages publishes automatically from `main` → `/docs`. Edit `docs/index.html` and `docs/site/` to update the static site.
