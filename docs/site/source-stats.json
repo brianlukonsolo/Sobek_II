@@ -1,0 +1,36 @@
+{
+  "displayname": "Sobek II",
+  "total_code_lines": 8843,
+  "languages": [
+    {
+      "language": "Java",
+      "lines": 3925
+    },
+    {
+      "language": "JavaScript",
+      "lines": 3474
+    },
+    {
+      "language": "CSS",
+      "lines": 1019
+    },
+    {
+      "language": "HTML",
+      "lines": 283
+    },
+    {
+      "language": "XML",
+      "lines": 84
+    },
+    {
+      "language": "Dockerfile",
+      "lines": 39
+    },
+    {
+      "language": "YAML",
+      "lines": 19
+    }
+  ],
+  "as_of": "2026-12-18",
+  "method_label": "First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data"
+}

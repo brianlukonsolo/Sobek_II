@@ -130,8 +130,8 @@
     const fragment = document.createDocumentFragment();
     for (let i = 0; i <= 4; i++) {
       const price = min + (max - min) * i / 4;
-      fragment.append(node('line', { x1: left, x2: width - right, y1: y(price), y2: y(price), stroke: '#e0e5d4', 'stroke-width': 1 }));
-      fragment.append(node('text', { x: width - right + 10, y: y(price) + 4, fill: '#5f7051', 'font-family': 'monospace', 'font-size': 9 }, price.toFixed(5)));
+      fragment.append(node('line', { x1: left, x2: width - right, y1: y(price), y2: y(price), stroke: '#25474b', 'stroke-width': 1 }));
+      fragment.append(node('text', { x: width - right + 10, y: y(price) + 4, fill: '#a9c6bd', 'font-family': 'monospace', 'font-size': 9 }, price.toFixed(5)));
     }
     const entryIndex = Number($('#entry').value), exitIndex = $('#exit').value === '' ? null : Number($('#exit').value);
     if (exitIndex !== null && bars[entryIndex] && bars[exitIndex]) {
@@ -140,10 +140,10 @@
     const step = plotWidth / bars.length, candleWidth = Math.max(.35, Math.min(step * .56, 12));
     const maxVolume = Math.max(1, ...bars.map(bar => bar.volume));
     if ($('#chart-mode').value === 'line') {
-      fragment.append(node('path', { d: bars.map((bar, index) => `${index ? 'L' : 'M'}${x(index).toFixed(2)} ${y(bar.close).toFixed(2)}`).join(' '), fill: 'none', stroke: '#376b4b', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
+      fragment.append(node('path', { d: bars.map((bar, index) => `${index ? 'L' : 'M'}${x(index).toFixed(2)} ${y(bar.close).toFixed(2)}`).join(' '), fill: 'none', stroke: '#76d5bc', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
     }
     bars.forEach((bar, index) => {
-      const colour = bar.close >= bar.open ? '#367050' : '#9d463b';
+      const colour = bar.close >= bar.open ? '#64c9b4' : '#e08d7c';
       if ($('#chart-mode').value === 'candles') {
         const group = node('g');
         group.append(node('title', {}, `${bar.date} ${bar.time}: open ${bar.open}, high ${bar.high}, low ${bar.low}, close ${bar.close}, volume ${bar.volume}`));
@@ -154,11 +154,11 @@
       fragment.append(node('rect', { x: x(index) - Math.max(.3, step * .28), y: height - 41 - bar.volume / maxVolume * 25, width: Math.max(.5, step * .56), height: bar.volume / maxVolume * 25, fill: colour, opacity: .3 }));
     });
     if (exitIndex !== null && bars[entryIndex] && bars[exitIndex]) {
-      fragment.append(node('line', { x1: x(entryIndex), y1: y(bars[entryIndex].close), x2: x(exitIndex), y2: y(bars[exitIndex].close), stroke: '#94722f', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
-      [entryIndex, exitIndex].forEach(index => fragment.append(node('circle', { cx: x(index), cy: y(bars[index].close), r: 4, fill: '#fffdf4', stroke: '#94722f', 'stroke-width': 1.5 })));
+      fragment.append(node('line', { x1: x(entryIndex), y1: y(bars[entryIndex].close), x2: x(exitIndex), y2: y(bars[exitIndex].close), stroke: '#d9ba70', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }));
+      [entryIndex, exitIndex].forEach(index => fragment.append(node('circle', { cx: x(index), cy: y(bars[index].close), r: 4, fill: '#09262b', stroke: '#d9ba70', 'stroke-width': 1.5 })));
     }
     [0, Math.floor((bars.length - 1) / 2), bars.length - 1].forEach((index, position) => {
-      fragment.append(node('text', { x: position === 0 ? left : position === 2 ? width - right : x(index), y: height - 15, fill: '#5f7051', 'font-family': 'monospace', 'font-size': 9, 'text-anchor': position === 0 ? 'start' : position === 2 ? 'end' : 'middle' }, bars[index].time));
+      fragment.append(node('text', { x: position === 0 ? left : position === 2 ? width - right : x(index), y: height - 15, fill: '#a9c6bd', 'font-family': 'monospace', 'font-size': 9, 'text-anchor': position === 0 ? 'start' : position === 2 ? 'end' : 'middle' }, bars[index].time));
     });
     svg.replaceChildren(fragment);
   }

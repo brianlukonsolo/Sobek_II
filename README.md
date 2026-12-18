@@ -20,6 +20,37 @@
 
 ---
 
+<!-- project-demo:start -->
+## 🎬 30-second recorded demo
+
+
+<!-- source-stats:start -->
+📏 **8,843 source lines of code** · **Languages:** Java, JavaScript, CSS, HTML, XML, Dockerfile, YAML.
+
+<details>
+<summary>Exact source lines by language</summary>
+
+| Language | Source lines |
+| --- | ---: |
+| Java | 3,925 |
+| JavaScript | 3,474 |
+| CSS | 1,019 |
+| HTML | 283 |
+| XML | 84 |
+| Dockerfile | 39 |
+| YAML | 19 |
+| **Total** | **8,843** |
+
+</details>
+
+<sub>First-party source + tests; scc 4.1.0; excludes blank/comment, vendor, generated, docs and data Counted 18 Dec 2026.</sub>
+<!-- source-stats:end -->
+
+<p align="center"><img src="docs/site/demo.gif" width="840" alt="Sobek II — 30-second recorded demonstration"></p>
+
+30-second browser chart and close-price comparison using the repository’s 48 sample EURUSD bars. This does not run the Java backtester or place trades.
+<!-- project-demo:end -->
+
 ## 📚 Contents
 
 - [✨ What it does](#-what-it-does)

@@ -5,3 +5,20 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .research-note>span{color:#70531d}
 .app-screenshot img{height:430px;object-fit:cover;object-position:top}@media(max-width:480px){.app-screenshot img{height:310px}}
+
+/* Gallery identity: deep teal, jade candles and antique gold. */
+:root{color-scheme:dark;--paper:#061d22;--card:#09262b;--green:#75dbc5;--green-dark:#c9ebe1;--ink:#e2f1e5;--muted:#a8c3b9;--line:#315050;--gold:#ddc183;--red:#f08d7d;--soft:#0d3033;background:var(--paper);color:var(--ink)}
+body{background:radial-gradient(ellipse at 86% 5%,#1a695333,transparent 35%),#061d22}::selection{background:#2d695d;color:#f4f1d9}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e4c47c;outline-offset:4px}
+.skip{background:#75dbc5;color:#07262c}.brand b{color:#d8bb77}.github-link{border-color:#527468}.button{border-color:#5fa793}.primary{background:#75dbc5;color:#07262c;border-color:#75dbc5}.primary:hover{background:#a0ebda;color:#082a2e}.byline a{border-color:#648a79}
+.study-card{border-color:#526d53;background:radial-gradient(ellipse at 90% 0,#204439,#0d2d2f 60%,#09272c)}.study-card:before{border-color:#3a594a}.study-card-top{color:#d7c18b}.question{color:#d7e9d2}.question strong{color:#8de2c7;border-color:#668d66}.window-line{background:#698b78}.time{color:#c1d6c6}.time:after{background:#82c8ae}.time small{color:#bbcfb4}.window-band{background:#b5964e44;border-color:#c2a561;color:#f5e0ab;font-size:6px}.study-tags{border-color:#3b5e4e}.study-tags span{background:#133b36;border-color:#608565;color:#8edec0}.study-tags span:nth-child(2){color:#f2a48d}.study-caption{color:#afc7b2}
+.chart-panel{background:#09262b;border-color:#3d645a}.chart-stats strong{color:#94ddc7}.chart-wrap{background:linear-gradient(#09262b,#082329)}select{background:#061c20;border-color:#507366;color:#d1eee0}.chart-legend{border-color:#315050}.chart-legend i{background:#64c9b4}.chart-legend .down{background:#e08d7c}
+.comparison{background:#10332f;border-color:#3d645a}.comparison>div>p:not(.mini-label){color:#b8d2c1}.comparison-result{border-color:#456d58}.comparison-result>span{color:#d2c78f}.comparison-result output{color:#95e4c9}.comparison-result p{color:#bad5bf!important}
+.csv-editor>p code{background:#173b37;color:#e2d7aa}.csv-editor textarea{background:#061c20;color:#d7ede3;border-color:#537563}.upload-button{border-color:#60846c;color:#9ee5cc}.csv-status.error{color:#ffac98}.upload-button:focus-within{outline:3px solid #e4c47c;outline-offset:4px}
+.pipeline{background:#0b2a2e}.app-screenshot{background:#0a2429;border-color:#456d5a}.app-screenshot img{height:auto;object-fit:contain}.app-screenshot span{color:#b2cdb8}
+.terminal{background:#04171c;border-color:#3b604f;color:#dce5c8}.terminal-header{border-color:#38594b;color:#bdd1b7}.terminal pre{color:#ead3a0}.terminal p{border-color:#38594b;color:#c1d3b9!important}.terminal p code{color:#f2dca4}
+.research-note{background:#132f2c;border-color:#d1b36b}.research-note>span{color:#e1c17b}.research-note p{color:#bdd0bb}.collection nav a{color:#b9d8c5;background:#0b2a2e}.collection nav a[aria-current]{background:#75dbc5;color:#07262c;border-color:#75dbc5}.collection nav a:hover{border-color:#82cdb1}
+@media(max-width:1100px){.comparison-result{border-top-color:#456d58}}
+@media(max-width:480px){.app-screenshot img{height:auto}}
+
+pre:focus-visible,#all-shifts:focus-visible{outline:3px solid #e4c47c;outline-offset:4px}
